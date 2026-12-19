@@ -520,9 +520,9 @@ const MUSIC_HINTS = {
     const fw = dev.info?.fw, isHid = (dev.kind || S.connType) === "hid";
     const model = isHid ? "HID (1A86:FE07)" : "USB serial (1A86:FE0C)";
     const tail = fw
-      ? `yours (${model}) reports firmware ${fw}, so ${isHid && dev.info.fwNum >= 10802 ? "DX Light enables it on your controller" : "it may be ignored"}.`
+      ? `yours (${model}) reports firmware ${fw}, so ${isHid && dev.info.fwNum >= 10802 ? "DX Light enables it on your controller" : isHid ? "it may be ignored" : "it does nothing: tested on a USB serial controller (fw 1.1.2), it ignores the levels and keeps using its own mic. Use 'PC audio' instead"}.`
       : "connect a controller to see its reported firmware.";
-    return `Sends the PC's loudness to the controller so its own music effects follow PC audio instead of its microphone. DX Light only enables computer-audio rhythm for the HID model (1A86:FE07) on firmware 1.8.2+ (1.8.2 and newer); ${tail} Tell me if the lights react.`;
+    return `Sends the PC's loudness to the controller so its own music effects follow PC audio instead of its microphone. DX Light only enables computer-audio rhythm for the HID model (1A86:FE07) on firmware 1.8.2+ (1.8.2 and newer); ${tail}`;
   },
   mic: "Uses a microphone on the PC (not the controller's) and builds the light show in this app.",
 };
